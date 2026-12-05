@@ -1,0 +1,1648 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Karan Chavda - Developer Portfolio">
+    <meta name="theme-color" content="#080b12">
+    <title>Karan Chavda | Developer Portfolio</title>
+
+    <style>
+        /* =========================================================
+           RESET & GLOBAL STYLES
+        ========================================================= */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg: #080b12;
+            --bg-soft: #0d111b;
+            --card: rgba(17, 23, 35, 0.82);
+            --card-solid: #111723;
+            --border: rgba(255, 255, 255, 0.09);
+            --text: #f5f7fb;
+            --muted: #aab3c2;
+            --accent: #4da3ff;
+            --accent-2: #7c5cff;
+            --accent-soft: rgba(77, 163, 255, 0.13);
+            --shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+            --radius: 18px;
+            --max-width: 1180px;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 82px;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background:
+                radial-gradient(circle at 15% 10%, rgba(77, 163, 255, 0.10), transparent 28%),
+                radial-gradient(circle at 85% 20%, rgba(124, 92, 255, 0.08), transparent 25%),
+                var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        button,
+        input,
+        textarea {
+            font: inherit;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        .container {
+            width: min(92%, var(--max-width));
+            margin: 0 auto;
+        }
+
+        section {
+            padding: 100px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 55px;
+        }
+
+        .section-title span {
+            color: var(--accent);
+            font-size: 0.85rem;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+
+        .section-title h2 {
+            font-size: clamp(2rem, 5vw, 3rem);
+            margin-top: 8px;
+        }
+
+        .section-title p {
+            color: var(--muted);
+            max-width: 650px;
+            margin: 12px auto 0;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 13px 22px;
+            border-radius: 10px;
+            border: 1px solid transparent;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.3s ease;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent), var(--accent-2));
+            color: #fff;
+            box-shadow: 0 10px 30px rgba(77, 163, 255, 0.18);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 35px rgba(77, 163, 255, 0.28);
+        }
+
+        .btn-outline {
+            border-color: var(--border);
+            background: rgba(255,255,255,0.03);
+            color: var(--text);
+        }
+
+        .btn-outline:hover {
+            border-color: rgba(77, 163, 255, 0.45);
+            background: var(--accent-soft);
+            transform: translateY(-3px);
+        }
+        /* =========================================================
+           NAVBAR
+        ========================================================= */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(8, 11, 18, 0.78);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid transparent;
+            transition: 0.3s ease;
+        }
+
+        .navbar.scrolled {
+            border-bottom-color: var(--border);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.18);
+        }
+
+        .nav-container {
+            min-height: 72px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        .logo {
+            font-size: 1.15rem;
+            font-weight: 800;
+            letter-spacing: 1px;
+            white-space: nowrap;
+        }
+
+        .logo span {
+            color: var(--accent);
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            display: block;
+            padding: 9px 11px;
+            color: var(--muted);
+            font-size: 0.92rem;
+            border-radius: 8px;
+            transition: 0.25s ease;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--text);
+            background: var(--accent-soft);
+        }
+
+        .nav-resume {
+            margin-left: 8px;
+            padding: 9px 14px !important;
+            color: #fff !important;
+            background: linear-gradient(135deg, var(--accent), var(--accent-2));
+        }
+
+        .menu-toggle {
+            display: none;
+            width: 42px;
+            height: 42px;
+            border: 1px solid var(--border);
+            background: rgba(255,255,255,0.03);
+            color: var(--text);
+            border-radius: 9px;
+            cursor: pointer;
+            font-size: 1.25rem;
+        }
+        /* =========================================================
+           HOME
+        ========================================================= */
+        .home {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            padding-top: 120px;
+            overflow: hidden;
+        }
+
+        .home::before {
+            content: "";
+            position: absolute;
+            width: 450px;
+            height: 450px;
+            border-radius: 50%;
+            background: rgba(77, 163, 255, 0.08);
+            filter: blur(90px);
+            top: 10%;
+            right: -150px;
+            pointer-events: none;
+        }
+
+        .home-grid {
+            display: grid;
+            grid-template-columns: 1.25fr 0.75fr;
+            align-items: center;
+            gap: 60px;
+        }
+
+        .eyebrow {
+            color: var(--accent);
+            font-weight: 700;
+            letter-spacing: 2px;
+            font-size: 0.88rem;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+        }
+
+        .hero-title {
+            font-size: clamp(2.8rem, 7vw, 5.7rem);
+            line-height: 1.03;
+            letter-spacing: -3px;
+        }
+
+        .hero-title span {
+            color: var(--accent);
+        }
+
+        .cursor {
+            color: var(--accent);
+            animation: blink 0.8s infinite;
+        }
+
+        @keyframes blink {
+            50% { opacity: 0; }
+        }
+
+        .hero-description {
+            max-width: 650px;
+            color: var(--muted);
+            font-size: 1.05rem;
+        }
+
+        .hero-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 28px;
+        }
+
+        .socials {
+            display: flex;
+            gap: 10px;
+            margin-top: 28px;
+        }
+
+        .socials a {
+            width: 42px;
+            height: 42px;
+            display: grid;
+            place-items: center;
+            border: 1px solid var(--border);
+            border-radius: 50%;
+            color: var(--muted);
+            font-size: 0.85rem;
+            font-weight: 800;
+            transition: 0.3s ease;
+        }
+
+        .socials a:hover {
+            color: #fff;
+            border-color: var(--accent);
+            background: var(--accent-soft);
+            transform: translateY(-3px);
+        }
+        .hero-card h3 {
+            font-size: 1.35rem;
+        }
+        .hero-card p {
+            color: var(--muted);
+            margin-top: 6px;
+        }
+        .scroll-down {
+            position: absolute;
+            bottom: 28px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: var(--muted);
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+            animation: bounce 1.8s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translate(-50%, 0); }
+            50% { transform: translate(-50%, 7px); }
+        }
+        /* =========================================================
+           ABOUT
+        ========================================================= */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 0.85fr 1.15fr;
+            gap: 55px;
+            align-items: center;
+        }
+
+        .about-box {
+            padding: 35px;
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            background: var(--card);
+            box-shadow: var(--shadow);
+        }
+
+        .about-box h3 {
+            font-size: 1.65rem;
+            margin-bottom: 18px;
+        }
+
+        .about-box p {
+            color: var(--muted);
+            margin-bottom: 15px;
+        }
+
+        .about-facts {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 14px;
+        }
+
+        .fact {
+            padding: 22px;
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            background: rgba(255,255,255,0.025);
+        }
+
+        .fact strong {
+            display: block;
+            font-size: 1.15rem;
+            margin-bottom: 4px;
+        }
+
+        .fact span {
+            color: var(--muted);
+            font-size: 0.9rem;
+        }
+        /* =========================================================
+           SKILLS
+        ========================================================= */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+        }
+
+        .skill-card {
+            padding: 28px 20px;
+            text-align: center;
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            background: var(--card);
+            transition: 0.35s ease;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(77,163,255,0.45);
+            background: linear-gradient(145deg, rgba(77,163,255,0.10), rgba(124,92,255,0.06));
+            box-shadow: 0 18px 45px rgba(0,0,0,0.25);
+        }
+
+        .skill-icon {
+            width: 55px;
+            height: 55px;
+            display: grid;
+            place-items: center;
+            margin: 0 auto 15px;
+            border-radius: 14px;
+            background: var(--accent-soft);
+            color: var(--accent);
+            font-weight: 900;
+            font-size: 0.95rem;
+            transition: 0.35s ease;
+        }
+
+        .skill-card:hover .skill-icon {
+            transform: scale(1.08) rotate(-4deg);
+            background: linear-gradient(135deg, var(--accent), var(--accent-2));
+            color: #fff;
+        }
+
+        .skill-card h3 {
+            font-size: 1rem;
+        }
+
+        .skill-card p {
+            color: var(--muted);
+            font-size: 0.82rem;
+            margin-top: 5px;
+        }
+        /* =========================================================
+           PROJECTS
+        ========================================================= */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .project-card {
+            overflow: hidden;
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            background: var(--card);
+            transition: 0.35s ease;
+        }
+
+        .project-card:hover {
+            transform: translateY(-7px);
+            border-color: rgba(77,163,255,0.35);
+            box-shadow: var(--shadow);
+        }
+
+        .project-image {
+    width: 100%;
+    height: 260px;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.project-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+}
+
+        .project-content {
+            padding: 23px;
+        }
+
+        .project-content h3 {
+            font-size: 1.25rem;
+            margin-bottom: 9px;
+        }
+
+        .project-content p {
+            color: var(--muted);
+            font-size: 0.9rem;
+        }
+
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 7px;
+            margin: 16px 0;
+        }
+
+        .tag {
+            padding: 5px 9px;
+            border-radius: 6px;
+            background: var(--accent-soft);
+            color: #a9d4ff;
+            font-size: 0.75rem;
+        }
+
+        .project-links {
+            display: flex;
+            gap: 9px;
+        }
+
+        .project-links a {
+            padding: 8px 12px;
+            border-radius: 7px;
+            border: 1px solid var(--border);
+            font-size: 0.8rem;
+            transition: 0.25s ease;
+        }
+
+        .project-links a:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+        /* =========================================================
+           CERTIFICATES SLIDER
+        ========================================================= */
+        .certificate-slider {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .certificate-window {
+            overflow: hidden;
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            background: var(--card);
+            box-shadow: var(--shadow);
+        }
+
+        .certificate-track {
+            display: flex;
+            transition: transform 0.55s ease;
+        }
+
+        .certificate-slide {
+            min-width: 100%;
+            padding: 24px;
+        }
+
+        .certificate-slide img {
+            width: 100%;
+            height: 440px;
+            object-fit: contain;
+            border-radius: 12px;
+            background: #080b12;
+        }
+
+        .certificate-info {
+            padding: 18px 5px 3px;
+            text-align: center;
+        }
+
+        .certificate-info h3 {
+            font-size: 1.2rem;
+        }
+
+        .certificate-info p {
+            color: var(--muted);
+            font-size: 0.9rem;
+        }
+
+        .slider-btn {
+            position: absolute;
+            top: 45%;
+            transform: translateY(-50%);
+            width: 44px;
+            height: 44px;
+            border: 1px solid var(--border);
+            border-radius: 50%;
+            background: rgba(8,11,18,0.88);
+            color: #fff;
+            cursor: pointer;
+            z-index: 2;
+            transition: 0.25s ease;
+        }
+
+        .slider-btn:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        .slider-prev { left: -22px; }
+        .slider-next { right: -22px; }
+
+        .slider-dots {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 18px;
+        }
+
+        .dot {
+            width: 8px;
+            height: 8px;
+            border: 0;
+            border-radius: 50%;
+            background: #3b4350;
+            cursor: pointer;
+            transition: 0.25s ease;
+        }
+
+        .dot.active {
+            width: 24px;
+            border-radius: 10px;
+            background: var(--accent);
+        }
+        /* =========================================================
+           EDUCATION
+        ========================================================= */
+        .timeline {
+            max-width: 850px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .timeline::before {
+            content: "";
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 1px;
+            background: rgba(77,163,255,0.28);
+            transform: translateX(-50%);
+        }
+
+        .timeline-item {
+            width: 50%;
+            position: relative;
+            padding: 0 45px 45px 0;
+        }
+
+        .timeline-item:nth-child(even) {
+            margin-left: 50%;
+            padding: 0 0 45px 45px;
+        }
+
+        .timeline-dot {
+            position: absolute;
+            top: 4px;
+            right: -7px;
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: var(--accent);
+            box-shadow: 0 0 0 5px rgba(77,163,255,0.10);
+        }
+
+        .timeline-item:nth-child(even) .timeline-dot {
+            left: -7px;
+            right: auto;
+        }
+
+        .timeline-card {
+            padding: 23px;
+            border: 1px solid var(--border);
+            border-radius: 15px;
+            background: var(--card);
+        }
+
+        .timeline-card .year {
+            color: var(--accent);
+            font-size: 0.82rem;
+            font-weight: 700;
+        }
+
+        .timeline-card h3 {
+            margin: 6px 0;
+        }
+
+        .timeline-card p {
+            color: var(--muted);
+            font-size: 0.9rem;
+        }
+        /* =========================================================
+           CONTACT
+        ========================================================= */
+        .contact-grid {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+}
+.contact-info {
+    width: min(100%, 700px);
+    padding: 30px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--card);
+    text-align: center;
+}
+
+.contact-info h3 {
+    margin-bottom: 10px;
+    font-size: 1.4rem;
+}
+
+.contact-info > p {
+    color: var(--muted);
+    margin-bottom: 25px;
+}
+
+.contact-item {
+    display: flex;
+    gap: 13px;
+    align-items: center;
+    justify-content: center;
+    padding: 15px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.contact-item:last-child {
+    border-bottom: 0;
+}
+
+.contact-item-icon {
+    color: var(--accent);
+    font-weight: 800;
+    min-width: 25px;
+}
+
+.contact-item span {
+    display: block;
+    color: var(--muted);
+    font-size: 0.8rem;
+}
+
+.contact-item strong {
+    font-size: 0.9rem;
+    overflow-wrap: anywhere;
+}
+        /* =========================================================
+           FOOTER
+        ========================================================= */
+        footer {
+            border-top: 1px solid var(--border);
+            padding: 35px 0;
+            background: rgba(0,0,0,0.15);
+        }
+
+        .footer-content {
+            text-align: center;
+        }
+
+        .footer-logo {
+            font-weight: 800;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+        }
+
+        .footer-logo span {
+            color: var(--accent);
+        }
+
+        .footer-content p {
+            color: var(--muted);
+            font-size: 0.85rem;
+        }
+
+        .footer-socials {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin: 18px 0;
+        }
+
+        .footer-socials a {
+            color: var(--muted);
+            transition: 0.25s ease;
+        }
+
+        .footer-socials a:hover {
+            color: var(--accent);
+        }
+        /* =========================================================
+           SCROLL TO TOP
+        ========================================================= */
+        .scroll-top {
+            position: fixed;
+            right: 22px;
+            bottom: 22px;
+            width: 43px;
+            height: 43px;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            background: rgba(17,23,35,0.9);
+            color: var(--text);
+            cursor: pointer;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(12px);
+            transition: 0.3s ease;
+            z-index: 900;
+        }
+
+        .scroll-top.show {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+        /* =========================================================
+           REVEAL ANIMATION
+        ========================================================= */
+        .reveal {
+            opacity: 0;
+            transform: translateY(25px);
+            transition: opacity 0.7s ease, transform 0.7s ease;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        /* =========================================================
+           RESPONSIVE DESIGN
+        ========================================================= */
+        @media (max-width: 1050px) {
+            .nav-links {
+                gap: 0;
+            }
+
+            .nav-links a {
+                padding: 8px 7px;
+                font-size: 0.84rem;
+            }
+
+            .skills-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        @media (max-width: 900px) {
+            section {
+                padding: 80px 0;
+            }
+
+            .home-grid,
+            .about-grid,
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .home-grid {
+                text-align: center;
+            }
+
+            .hero-description {
+                margin: 0 auto;
+            }
+
+            .hero-buttons,
+            .socials {
+                justify-content: center;
+            }
+
+            .hero-card {
+                margin: 15px auto 0;
+                width: min(75vw, 340px);
+            }
+
+            .projects-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .about-facts {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+
+        @media (max-width: 760px) {
+            .nav-container {
+                min-height: 65px;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+
+            .nav-links {
+                position: absolute;
+                top: 65px;
+                left: 4%;
+                right: 4%;
+                display: none;
+                flex-direction: column;
+                align-items: stretch;
+                padding: 10px;
+                background: rgba(13,17,27,0.97);
+                border: 1px solid var(--border);
+                border-radius: 14px;
+                box-shadow: var(--shadow);
+            }
+
+            .nav-links.open {
+                display: flex;
+            }
+
+            .nav-links a {
+                padding: 12px;
+            }
+
+            .nav-resume {
+                margin: 5px 0 0 !important;
+                text-align: center;
+            }
+
+            .skills-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .about-facts {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .certificate-slide img {
+                height: 330px;
+            }
+
+            .slider-prev {
+                left: 7px;
+            }
+
+            .slider-next {
+                right: 7px;
+            }
+
+            .timeline::before {
+                left: 8px;
+            }
+
+            .timeline-item,
+            .timeline-item:nth-child(even) {
+                width: 100%;
+                margin-left: 0;
+                padding: 0 0 30px 35px;
+            }
+
+            .timeline-dot,
+            .timeline-item:nth-child(even) .timeline-dot {
+                left: 1px;
+                right: auto;
+            }
+        }
+
+        @media (max-width: 480px) {
+            section {
+                padding: 70px 0;
+            }
+
+            .hero-title {
+                letter-spacing: -1.5px;
+            }
+
+            .hero-card {
+                width: 85vw;
+            }
+
+            .about-box,
+            .contact-info,
+            .contact-form {
+                padding: 22px;
+            }
+
+            .skills-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 10px;
+            }
+
+            .skill-card {
+                padding: 22px 10px;
+            }
+
+            .skill-icon {
+                width: 48px;
+                height: 48px;
+            }
+
+            .certificate-slide {
+                padding: 12px;
+            }
+
+            .certificate-slide img {
+                height: 240px;
+            }
+
+            .hero-buttons .btn {
+                width: 100%;
+            }
+
+            .scroll-top {
+                right: 15px;
+                bottom: 15px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+
+    /*for photo*/    
+    .home-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    align-items: center;
+    gap: 50px;
+}
+
+.hero-left {
+    display: flex;
+    flex-direction: column;
+}
+
+.hero-image {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.image-frame {
+    width: 320px;
+    height: 320px;
+    padding: 8px;
+    border-radius: 20px;
+    background: linear-gradient(135deg, var(--primary-color), transparent);
+    box-shadow: 0 15px 45px rgba(0, 0, 0, 0.25);
+}
+
+.image-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 15px;
+}
+
+@media (max-width: 768px) {
+    .home-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-image {
+        margin-top: 30px;
+    }
+}
+    </style>
+</head>
+<body>
+    <!-- =========================================================
+         NAVBAR
+    ========================================================== -->
+    <header class="navbar" id="navbar">
+        <div class="container nav-container">
+            <a href="#home" class="logo">ARYAN<span>.</span></a>
+
+            <button class="menu-toggle" id="menuToggle" aria-label="Open navigation menu" aria-expanded="false">
+                ☰
+            </button>
+
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home" class="nav-link active">Home</a></li>
+                <li><a href="#about" class="nav-link">About</a></li>
+                <li><a href="#skills" class="nav-link">Skills</a></li>
+                <li><a href="#projects" class="nav-link">Projects</a></li>
+                <li><a href="#certificates" class="nav-link">Certificates</a></li>
+                <li><a href="#education" class="nav-link">Education</a></li>
+                <li><a href="#contact" class="nav-link">Contact</a></li>
+                <li><a href="Resume.pdf" class="nav-resume" onclick="downloadResume()">Download Resume</a></li>
+            </ul>
+        </div>
+    </header>
+    <main>
+        <!-- =====================================================
+             HOME
+        ====================================================== -->
+        <section class="home" id="home">
+            <div class="container home-grid">
+                <div class="hero-left">
+                <div class="hero-content reveal">
+                    <div class="eyebrow">Welcome to my portfolio</div>
+
+                    <h1 class="hero-title">
+                        Aryan <span>Chauhan</span>
+                    </h1><br><br>
+            
+                    <p class="hero-description">
+                        I’m an MBA student specializing in Finance and Marketing, with a strong interest in business strategy, marketing, and management. I’m passionate about exploring new opportunities, developing strategic insights, and creating value through innovative thinking. My goal is to grow as a business professional and contribute to organizational success through leadership and strategic decision-making.
+
+                    </p>
+                    <br>
+                    <div class="hero-buttons">
+                        <a href="#projects" class="btn btn-primary">View Projects →</a>
+                        <a href="#contact" class="btn btn-outline">Contact Me</a>
+                        <a href="Resume.pdf" class="btn btn-outline" onclick="downloadResume()">Download Resume</a>
+                    </div>
+                </div>
+            </div>
+                    <div class="hero-image reveal">
+    <div class="image-frame">
+        <img src="images/aryan.jpeg" alt="Aryan Chauhan">
+    </div>
+</div>
+        </section>
+        <!-- =====================================================
+             ABOUT
+        ====================================================== -->
+        <section id="about">
+            <div class="container">
+                <div class="section-title reveal">
+                    <span>About</span>
+                    <h2>About Me</h2>                   
+                </div>
+
+                <div class="about-grid">
+                    <div class="about-box reveal">
+                        <h3>Building, Learning, Growing.</h3>
+                        <p>
+                           I’m an MBA student specializing in Finance and Marketing, passionate about business, strategy, and innovation. I believe in continuous learning, building new opportunities, and improving every day. My goal is to grow as a business professional and future leader.
+                        </p>
+                        <p>
+                           I enjoy conducting market research, analysing consumer behaviour, and understanding business trends. I focus on developing strategic ideas, solving problems, and creating practical business solutions. I bring strong communication, teamwork, analytical thinking, and decision-making skills to every opportunity.
+                        </p>
+                    </div>
+
+                    <div class="about-facts reveal">
+                        <div class="fact">
+                            <strong>Marketing</strong>
+                            <span>Customer Relationship Management, Market Research, Brand Management</span>
+                        </div>
+                        <div class="fact">
+                            <strong>Finance</strong>
+                            <span>Financial Analysis, Investment & Portfolio Management, Financial Planning</span>
+                        </div>                    
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- =====================================================
+             SKILLS
+        ====================================================== -->
+        <section id="skills">
+            <div class="container">
+                <div class="section-title reveal">
+                    <span>Skills</span>
+                    <h2>I Work With</h2>                   
+                </div>
+
+                <div class="skills-grid">
+
+                    <div class="skill-card reveal">
+                        <div class="skill-icon">MK</div>
+                        <h3>Marketing</h3>
+                        <p>Customer Relationship Management</p>
+                    </div>
+
+                    <div class="skill-card reveal">
+                        <div class="skill-icon">FN</div>
+                        <h3>Finance</h3>
+                        <p>Investment Insights & Financial Intelligence</p>
+                    </div>
+
+                    <div class="skill-card reveal">
+                        <div class="skill-icon">BD</div>
+                        <h3>Business Development</h3>
+                        <p>Strategic Thinking & Market Intelligence</p>
+                    </div>
+
+                    <div class="skill-card reveal">
+                        <div class="skill-icon">MG</div>
+                        <h3>Management</h3>
+                        <p>Leadership Excellence, Decision Making, Team Co-ordination</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- =====================================================
+             PROJECTS
+        ====================================================== -->
+        <section id="projects">
+            <div class="container">
+                <div class="section-title reveal">
+                    <span>Portfolio</span>
+                    <h2>My Projects</h2>                    
+                </div>
+
+                <div class="projects-grid">
+
+                    <article class="project-card reveal">
+                        <div class="project-image">
+                <img src="images/Trial.jpeg" alt="Rural Retail Programs">
+                </div>
+                        <div class="project-content">
+                            <h3>Trial Generation of Newly Launched Brands Through Rural Retail Programs</h3>
+                            <p>
+                                This research focuses on strategies to introduce newly launched brands in rural markets by analysing consumer behaviour, purchasing preferences, and retail programs. It explores ways to increase product trials, strengthen brand awareness, improve market reach, and drive business growth.                             
+                            </p>
+                            <div class="tags">
+                                <span class="tag">SPSS</span>
+                                <span class="tag">Microsoft Excel</span>                            
+                            </div>                           
+                        </div>
+                    </article>
+
+                    <article class="project-card reveal">
+                        <div class="project-image">
+    <img src="images/Social.jpeg" alt="Social Media Marketing">
+</div>
+                        <div class="project-content">
+                            <h3>Impact of Social Media Marketing Strategies on Consumer Buying Behaviour</h3>
+                            <p>
+                                Conducted an empirical study examining how social media marketing strategies influence consumer buying decisions. Applied statistical modeling in SPSS, including regression and Structural Equation Modelling (SEM), to evaluate key digital drivers. Identified electronic Word-of-Mouth (e-WOM) as the primary catalyst behind purchase intention, translating these data-driven insights into actionable brand strategy recommendations.
+                            </p>
+                            <div class="tags">
+                                <span class="tag">SPSS</span>
+                                <span class="tag">Microsoft Excel</span>
+                            </div>                           
+                        </div>
+                    </article>
+
+                    <article class="project-card reveal">
+                        <div class="project-image">
+    <img src="images/Furniture.jpeg" alt="ASP.NET Project">
+</div>
+                        <div class="project-content">
+                            <h3>Furniture Management</h3>
+                            <p>
+                                Built a custom furniture e-commerce and management web application using ASP.NET and SQL Server as a final-year BCA project, featuring a structured product catalog, inventory tracking, and order management workflows.
+                            </p>
+                            <div class="tags">
+                                <span class="tag">ASP.NET</span>
+                                <span class="tag">SQL Server</span>
+                            </div>                
+                        </div>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+        <!-- =====================================================
+             CERTIFICATES
+        ====================================================== -->
+        <section id="certificates">
+            <div class="container">
+                <div class="section-title reveal">
+                    <span>Achievements</span>
+                    <h2>Certificates</h2>                    
+                </div>
+
+                <div class="certificate-slider reveal">
+                    <button class="slider-btn slider-prev" id="prevCertificate" aria-label="Previous certificate">←</button>
+                    <button class="slider-btn slider-next" id="nextCertificate" aria-label="Next certificate">→</button>
+
+                    <div class="certificate-window">
+                        <div class="certificate-track" id="certificateTrack">
+
+                            <!-- Replace certificate images with your actual files -->
+                            <div class="certificate-slide">
+                                <img src="images/ITC.jpeg"
+                                     alt="ITC Certificate"
+                                     onerror="this.src='https://placehold.co/1000x650/080b12/4da3ff?text=Responsible+AI+Certificate';">
+                                <div class="certificate-info">
+                                    <h3>ITC</h3>
+                                    <p>Ascent Internship Program</p>
+                                </div>
+                            </div>
+
+                            <div class="certificate-slide">
+                                <img src="images/Investment.jpeg"
+                                     alt="Investment Certificate"
+                                     onerror="this.src='https://placehold.co/1000x650/080b12/4da3ff?text=Responsible+AI+Certificate';">
+                                <div class="certificate-info">
+                                    <h3>Bank Of America</h3>
+                                    <p>Investment Banking Job Simulation</p>
+                                </div>
+                            </div>
+
+                            <div class="certificate-slide">
+                                <img src="images/Financial.jpeg"
+                                     alt="Financial Certificate"
+                                     onerror="this.src='https://placehold.co/1000x650/080b12/4da3ff?text=Microsoft+Copilot+for+Security';">
+                                <div class="certificate-info">
+                                    <h3>Oliver Wyman</h3>
+                                    <p>Financial Services</p>
+                                </div>
+                            </div>
+
+                            <div class="certificate-slide">
+                                <img src="images/KPMG.jpeg"
+                                     alt="KPMG Certificate"
+                                     onerror="this.src='https://placehold.co/1000x650/080b12/4da3ff?text=Android+App+Development';">
+                                <div class="certificate-info">
+                                    <h3>KPMG</h3>
+                                    <p>Audit & Assurance</p>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <div class="slider-dots" id="sliderDots"></div>
+                </div>
+            </div>
+        </section>
+        <!-- =====================================================
+             EDUCATION
+        ====================================================== -->
+        <section id="education">
+            <div class="container">
+                <div class="section-title reveal">
+                    <span>Education</span>
+                    <h2>My Education</h2>                    
+                </div>
+
+                <div class="timeline">
+
+
+                     <div class="timeline-item reveal">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-card">
+                            <span class="year">2025 - 2027</span>
+                            <h3>Master of Business Administration (MBA)</h3>
+                            <p>Amity Global Business School</p>
+                            <p>Currently Pursuing</p>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item reveal">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-card">
+                            <span class="year">2022 - 2025</span>
+                            <h3>Bachelor of Computer Application (BCA)</h3>
+                            <p>Gurukul College</p>
+                            <p>Percentage - 73.34%</p>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item reveal">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-card">
+                            <span class="year">2022</span>
+                            <h3>Higher Secondary Certificate (HSC)</h3>
+                            <p>GHSEB Board</p>
+                            <p>Percentage - 59.00%</p>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item reveal">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-card">
+                            <span class="year">2020</span>
+                            <h3>Secondary School Certificate (SSC)</h3>
+                            <p>MSEB BOARD</p>
+                            <p>Percentage - 71.80%</p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+        <!-- =====================================================
+             CONTACT
+        ====================================================== -->
+        <section id="contact">
+            <div class="container">
+                <div class="section-title reveal">
+                    <span>Contact</span>
+                    <h2>Let's Connect</h2>                   
+                </div>
+
+                <div class="contact-grid">
+
+                    <div class="contact-info reveal">
+                        <h3>Get in touch</h3>
+                        <p>
+                            You can contact me through email or connect with me
+                            on my professional profiles.
+                        </p>
+
+                        <div class="contact-item">
+                            <div class="contact-item-icon">@</div>
+                            <div>
+                                <span>Email</span>
+                                <strong>2004aryanchauhan@gmail.com</strong>
+                            </div>
+                        </div>
+
+                        <div class="contact-item">
+                            <div class="contact-item-icon">in</div>
+                            <div>
+                                <span>LinkedIn</span>
+                                <strong>WWW.linkedin.com/in/aryan-chauhan-9a1937379</strong>
+                            </div>
+                        </div>
+
+                        <div class="contact-item">
+                            <div class="contact-item-icon">MO</div>
+                            <div>
+                                <span>Contact</span>
+                                <strong>9920963121</strong>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- =========================================================
+         FOOTER
+    ========================================================== -->
+    <footer>
+        <div class="container footer-content">
+            <div class="footer-logo">ARYAN<span>.</span></div>
+
+            <div class="footer-socials">
+               <a href="https://mail.google.com/mail/?view=cm&fs=1&to=2004aryanchauhan@gmail.com" target="_blank" rel="noopener noreferrer">Email</a>
+                <a href="https://WWW.linkedin.com/in/aryan-chauhan-9a1937379" target="_blank" rel="noopener">LinkedIn</a>                
+            </div>
+
+            <p>© <span id="currentYear"></span> Aryan Chauhan. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Scroll to top -->
+    <button class="scroll-top" id="scrollTop" aria-label="Scroll to top">↑</button>
+
+    <!-- =========================================================
+         JAVASCRIPT
+    ========================================================== -->
+    <script>
+        /* =========================================================
+           MOBILE NAVIGATION
+        ========================================================== */
+        const menuToggle = document.getElementById("menuToggle");
+        const navLinks = document.getElementById("navLinks");
+
+        menuToggle.addEventListener("click", () => {
+            navLinks.classList.toggle("open");
+
+            const isOpen = navLinks.classList.contains("open");
+            menuToggle.setAttribute("aria-expanded", isOpen);
+            menuToggle.textContent = isOpen ? "✕" : "☰";
+        });
+
+        document.querySelectorAll(".nav-link").forEach(link => {
+            link.addEventListener("click", () => {
+                navLinks.classList.remove("open");
+                menuToggle.setAttribute("aria-expanded", "false");
+                menuToggle.textContent = "☰";
+            });
+        });
+
+        /* =========================================================
+           NAVBAR SCROLL EFFECT
+        ========================================================== */
+        const navbar = document.getElementById("navbar");
+
+        window.addEventListener("scroll", () => {
+            navbar.classList.toggle("scrolled", window.scrollY > 20);
+        });
+
+        /* =========================================================
+           ACTIVE NAVIGATION LINK
+        ========================================================== */
+        const sections = document.querySelectorAll("main section[id]");
+        const navItems = document.querySelectorAll(".nav-link");
+
+        const sectionObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    navItems.forEach(item => item.classList.remove("active"));
+
+                    const activeLink = document.querySelector(
+                        `.nav-link[href="#${entry.target.id}"]`
+                    );
+
+                    if (activeLink) {
+                        activeLink.classList.add("active");
+                    }
+                }
+            });
+        }, {
+            rootMargin: "-35% 0px -55% 0px"
+        });
+
+        sections.forEach(section => sectionObserver.observe(section));
+        /* =========================================================
+           CERTIFICATE SLIDER
+        ========================================================== */
+        const certificateTrack = document.getElementById("certificateTrack");
+        const slides = document.querySelectorAll(".certificate-slide");
+        const prevCertificate = document.getElementById("prevCertificate");
+        const nextCertificate = document.getElementById("nextCertificate");
+        const sliderDots = document.getElementById("sliderDots");
+
+        let currentSlide = 0;
+        let autoSlide;
+
+        slides.forEach((_, index) => {
+            const dot = document.createElement("button");
+            dot.className = "dot";
+            dot.setAttribute("aria-label", `Go to certificate ${index + 1}`);
+
+            dot.addEventListener("click", () => {
+                currentSlide = index;
+                updateSlider();
+                restartAutoSlide();
+            });
+
+            sliderDots.appendChild(dot);
+        });
+
+        function updateSlider() {
+            certificateTrack.style.transform = `translateX(-${currentSlide * 100}%)`;
+
+            document.querySelectorAll(".dot").forEach((dot, index) => {
+                dot.classList.toggle("active", index === currentSlide);
+            });
+        }
+
+        function nextSlide() {
+            currentSlide = (currentSlide + 1) % slides.length;
+            updateSlider();
+        }
+
+        function previousSlide() {
+            currentSlide = (currentSlide - 1 + slides.length) % slides.length;
+            updateSlider();
+        }
+
+        nextCertificate.addEventListener("click", () => {
+            nextSlide();
+            restartAutoSlide();
+        });
+
+        prevCertificate.addEventListener("click", () => {
+            previousSlide();
+            restartAutoSlide();
+        });
+
+        function startAutoSlide() {
+            autoSlide = setInterval(nextSlide, 4500);
+        }
+
+        function restartAutoSlide() {
+            clearInterval(autoSlide);
+            startAutoSlide();
+        }
+
+        updateSlider();
+        startAutoSlide();
+
+        /* Touch/swipe support for certificate slider */
+        let touchStartX = 0;
+        let touchEndX = 0;
+
+        certificateTrack.addEventListener("touchstart", (event) => {
+            touchStartX = event.changedTouches[0].screenX;
+        }, { passive: true });
+
+        certificateTrack.addEventListener("touchend", (event) => {
+            touchEndX = event.changedTouches[0].screenX;
+
+            if (touchStartX - touchEndX > 50) {
+                nextSlide();
+                restartAutoSlide();
+            }
+
+            if (touchEndX - touchStartX > 50) {
+                previousSlide();
+                restartAutoSlide();
+            }
+        }, { passive: true });
+
+        /* =========================================================
+           SCROLL REVEAL ANIMATION
+        ========================================================== */
+        const revealElements = document.querySelectorAll(".reveal");
+
+        const revealObserver = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add("visible");
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, {
+            threshold: 0.12
+        });
+
+        revealElements.forEach(element => revealObserver.observe(element));
+
+        /* =========================================================
+           SCROLL TO TOP
+        ========================================================== */
+        const scrollTopButton = document.getElementById("scrollTop");
+
+        window.addEventListener("scroll", () => {
+            scrollTopButton.classList.toggle("show", window.scrollY > 500);
+        });
+
+        scrollTopButton.addEventListener("click", () => {
+            window.scrollTo({
+                top: 0,
+                behavior: "smooth"
+            });
+        });
+        /* =========================================================
+           CURRENT YEAR
+        ========================================================== */
+        document.getElementById("currentYear").textContent = new Date().getFullYear();
+    
+    function downloadResume() {
+    const link = document.createElement("a");
+    link.href = "Resume.pdf";
+    link.download = "Karan-Chavda-Resume.pdf";
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+}
+    </script>
+
+</body>
+</html>
